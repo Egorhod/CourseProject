@@ -1,0 +1,81 @@
+﻿[
+  {
+    "$type": "WpfApp1КурсоваяПопытка1.Admin, WpfApp1КурсоваяПопытка1",
+    "Role": "Admin",
+    "Salary": 0.0,
+    "HireDate": "2026-12-20T00:00:00+03:00",
+    "SalesCount": 0,
+    "Id": 1,
+    "LastName": "Администратор",
+    "FirstName": "Главный",
+    "Patronymic": "",
+    "BirthDate": "1996-12-20T00:00:00+03:00",
+    "Phone": "",
+    "Email": "",
+    "Login": "admin",
+    "PasswordHash": "dn4Rsw+9YXVj7afdq4C1D4Agf18lLHtkKNc1hHDmN+I=",
+    "Salt": "PnL+8EgBw8LrTYUCCA8rwg=="
+  },
+  {
+    "$type": "WpfApp1КурсоваяПопытка1.Admin, WpfApp1КурсоваяПопытка1",
+    "Role": "Admin",
+    "Salary": 0.0,
+    "HireDate": "2026-12-20T00:00:00+03:00",
+    "SalesCount": 0,
+    "Id": 2,
+    "LastName": "Фармацевт",
+    "FirstName": "Главный",
+    "Patronymic": "",
+    "BirthDate": "1996-12-20T00:00:00+03:00",
+    "Phone": "",
+    "Email": "",
+    "Login": "customer",
+    "PasswordHash": "dn4Rsw+9YXVj7afdq4C1D4Agf18lLHtkKNc1hHDmN+I=",
+    "Salt": "PnL+8EgBw8LrTYUCCA8rwg=="
+  },
+  {
+    "$type": "WpfApp1КурсоваяПопытка1.Customer, WpfApp1КурсоваяПопытка1",
+    "prescriptions": [
+      {
+        "Id": 1,
+        "PatientId": 3,
+        "MedicineId": 2,
+        "DoctorName": "Владик",
+        "IssueDate": "2026-12-20T00:00:00+03:00",
+        "ValidDays": 60,
+        "Packages": 1,
+        "IsUsed": true
+      }
+    ],
+    "Role": "Customer",
+    "TotalSpent": 194.50,
+    "PurchasesCount": 5,
+    "Id": 3,
+    "LastName": "Евмушков",
+    "FirstName": "Егор",
+    "Patronymic": "Андреевич",
+    "BirthDate": "2008-04-15T00:00:00",
+    "Phone": "+375445384305",
+    "Email": "",
+    "Login": "Egor",
+    "PasswordHash": "01vEWyqxjojxVCacJ2TtXtGSQ+W3+mvCeVo0LWtLeeI=",
+    "Salt": "HDEScm+s19McmPEueKaNUw=="
+  },
+  {
+    "$type": "WpfApp1КурсоваяПопытка1.Employee, WpfApp1КурсоваяПопытка1",
+    "Role": "Employee",
+    "Salary": 80.0,
+    "HireDate": "2026-12-21T00:00:00+03:00",
+    "SalesCount": 0,
+    "Id": 4,
+    "LastName": "Лепс",
+    "FirstName": "Григорий",
+    "Patronymic": "Чего ты привязался",
+    "BirthDate": "2001-12-21T00:00:00+03:00",
+    "Phone": "88005553535",
+    "Email": "",
+    "Login": "Grigory",
+    "PasswordHash": "rSjaWP6HCHCEmaPhDkTg8nHyRIKZCpT0q18JW89AlFE=",
+    "Salt": "0QyT8+XjE6uOo0aj21GF6A=="
+  }
+]

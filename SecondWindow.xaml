@@ -1,0 +1,92 @@
+﻿<Window x:Class="WpfApp1КурсоваяПопытка1.SecondWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Каталог аптеки" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Строка 0: кто вошёл и кнопка выхода -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <Button DockPanel.Dock="Right" Content="Выйти" Width="80" Click="Logout_Click"/>
+            <TextBlock x:Name="UserText" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <!-- Строка 1: поиск, сортировка, фильтр -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox x:Name="SearchBox" Width="200" TextChanged="SearchBox_TextChanged"/>
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="15,0,5,0"/>
+            <ComboBox x:Name="SortBox" Width="150" SelectedIndex="0" SelectionChanged="SortBox_SelectionChanged">
+                <ComboBoxItem Content="По названию"/>
+                <ComboBoxItem Content="По цене"/>
+                <ComboBoxItem Content="По сроку годности"/>
+                <ComboBoxItem Content="По количеству"/>
+                <ComboBoxItem Content="По цене(убывание)"/>
+                <ComboBoxItem Content="По количеству(убывание)"/>
+                <ComboBoxItem Content="По производителю"/>
+                <ComboBoxItem Content="По стране"/>
+                <ComboBoxItem Content="По типу"/>
+                <ComboBoxItem Content="По общей сумме"/>
+            </ComboBox>
+            <TextBlock Text="Показать:" VerticalAlignment="Center" Margin="15,0,5,0"/>
+            <ComboBox x:Name="FilterBox" Width="170" SelectedIndex="0" SelectionChanged="FilterBox_SelectionChanged">
+                <ComboBoxItem Content="Все товары"/>
+                <ComboBoxItem Content="Просроченные"/>
+                <ComboBoxItem Content="Срок истекает (30 дней)"/>
+                <ComboBoxItem Content="Только по рецепту"/>
+                <ComboBoxItem Content="Мало на складе (&lt; 10)"/>
+            </ComboBox>
+            <TextBlock x:Name="CountText" VerticalAlignment="Center" Margin="15,0,0,0" Foreground="Gray"/>
+        </StackPanel>
+
+        <!-- Строка 2: таблица товаров. Просроченные подсвечены красным -->
+        <DataGrid x:Name="ProductsGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" CanUserAddRows="False" SelectionChanged="ProductsGrid_SelectionChanged">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsExpired}" Value="True">
+                            <Setter Property="Background" Value="#FFFFD6D6"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding ProductId}" Width="40"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding TypeName}" Width="130"/>
+                <DataGridTextColumn Header="Цена, руб." Binding="{Binding Price, StringFormat=F2}" Width="80"/>
+                <DataGridTextColumn Header="Производитель" Binding="{Binding Manufacturer}" Width="120"/>
+                <DataGridTextColumn Header="Годен до" Binding="{Binding ExpirationDate, StringFormat=dd.MM.yyyy}" Width="90"/>
+                <DataGridTextColumn Header="Остаток" Binding="{Binding Quantity}" Width="65"/>
+                <DataGridTextColumn Header="Рецепт" Binding="{Binding PrescriptionText}" Width="60"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Строка 3: полное описание выбранного товара (Product.ToString) -->
+        <TextBlock x:Name="DetailsText" Grid.Row="3" Margin="0,8,0,8" MinHeight="35" TextWrapping="Wrap"/>
+
+        <!-- Строка 4: кнопки. Что видно - зависит от роли (см. ApplyRights) -->
+        <WrapPanel Grid.Row="4">
+            <StackPanel x:Name="BuyPanel" Orientation="Horizontal" Margin="0,0,15,0">
+                <TextBlock Text="Упаковок:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="QuantityBox" Text="1" Width="50" Margin="0,0,8,0"/>
+                <Button Content="Купить" Width="90" Click="Buy_Click"/>
+            </StackPanel>
+            <Button x:Name="ReportButton" Content="Отчёт по складу" Width="130" Margin="0,0,10,0" Click="Report_Click"/>
+            <Button x:Name="PrescriptionsButton" Content="Рецепты" Width="90" Margin="0,0,10,0" Click="Prescriptions_Click"/>
+            <Button x:Name="AddButton" Content="Добавить товар" Width="120" Margin="0,0,10,0" Click="Add_Click"/>
+            <Button x:Name="EditButton" Content="Изменить товар" Width="120" Margin="0,0,10,0" Click="Edit_Click"/>
+            <Button x:Name="DeleteButton" Content="Удалить товар" Width="110" Click="Delete_Click"/>
+            <TextBlock x:Name="StatsText" VerticalAlignment="Center"/>
+        </WrapPanel>
+        <Button x:Name="EmployeesButton" Content="Сотрудники" HorizontalAlignment="Left" Margin="858,0,0,0" Grid.Row="4" VerticalAlignment="Center" Click="EmployeesButton_Click"/>
+    </Grid>
+</Window>

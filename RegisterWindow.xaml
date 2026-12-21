@@ -1,0 +1,36 @@
+﻿<Window x:Class="WpfApp1КурсоваяПопытка1.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1КурсоваяПопытка1"
+        mc:Ignorable="d"
+        Title="RegistrationWindow" Height="719" Width="380" FontSize="14" FontFamily="Sitka Display" Icon="/spongebob-squarepants.jpg" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid HorizontalAlignment="Center" Width="380">
+        <Label x:Name="LabelSignUp" Content="Sign Up" HorizontalAlignment="Center" Margin="0,27,0,0" VerticalAlignment="Top" Width="272" Height="65" FontSize="36" HorizontalContentAlignment="Center" FontWeight="Bold"/>
+        <StackPanel Margin="10,100,10,89">
+            <TextBlock Text="Фамилия"/>
+            <TextBox x:Name="LastNameBox" Margin="0,0,0,8"/>
+            <TextBlock Text="Имя"/>
+            <TextBox x:Name="FirstNameBox" Margin="0,0,0,8"/>
+            <TextBlock Text="Отчество (необязательно)"/>
+            <TextBox x:Name="PatronymicBox" Margin="0,0,0,8"/>
+            <TextBlock Text="Дата рождения"/>
+            <DatePicker x:Name="BirthPicker" Margin="0,0,0,8"/>
+            <TextBlock Text="Email"/>
+            <TextBox x:Name="Email" Margin="0,0,0,8"/>
+            <TextBlock Text="Телефон (необязательно)"/>
+            <TextBox x:Name="PhoneBox" Margin="0,0,0,8"/>
+            <TextBlock Text="Логин"/>
+            <TextBox x:Name="LoginBox" Margin="0,0,0,8"/>
+            <TextBlock Text="Пароль"/>
+            <PasswordBox x:Name="PasswordBox" Margin="0,0,0,8"/>
+            <TextBlock Text="Повторите пароль"/>
+            <PasswordBox x:Name="Password2Box" Margin="0,0,0,12"/>
+            <Button Content="Зарегистрироваться" Height="30" Click="SignUp_Click"/>
+            <TextBlock x:Name="SignIn" HorizontalAlignment="Left" Margin="5,20,0 20" Width="265" MouseLeftButtonUp="SignIn_MouseLeftButtonUp" MouseEnter="SignIn_MouseEnter" MouseLeave="SignIn_MouseLeave" Height="25" FontSize="18">
+                 Уже есть аккаунт? <Underline>Войти</Underline>
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</Window>
